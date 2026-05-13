@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Temporizador Horizontal</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- 
+    ========================================
+    CONTENEDOR GENERAL DE LA ESCENA
+    ========================================
+
+    Este div funciona como una estructura organizadora.
+
+    Aquí colocamos:
+
+    [ RELOJ ] + [ BARRA ]
+
+    Es decir:
+    una zona informativa temporal
+    y una zona visual/progresiva.
+    -->
+
+    <div class="escena">
+      <!-- 
+        ========================================
+        RELOJ LATERAL
+        ========================================
+
+        Esta sección contiene:
+
+        - el número del contador
+        - la etiqueta "SEG"
+
+        Funciona como un pequeño dispositivo
+        de lectura temporal.
+        -->
+
+      <div class="reloj">
+        <!-- 
+            Número principal del temporizador.
+
+            El contenido será actualizado
+            dinámicamente con JavaScript.
+            -->
+
+        <div class="contador" id="contador">60</div>
+
+        <!-- 
+            Etiqueta secundaria.
+
+            Ayuda a contextualizar que
+            el número representa segundos.
+            -->
+
+        <div class="label">SEG</div>
+      </div>
+
+      <!-- 
+        ========================================
+        BARRA HORIZONTAL
+        ========================================
+
+        Este contenedor define el espacio
+        físico/visual donde crecerá la barra.
+        -->
+
+      <div class="barra-container">
+        <!-- 
+            RELLENO ANIMADO
+
+            Este div comienza con width: 0%
+            y JavaScript irá expandiéndolo
+            progresivamente.
+
+            La barra representa visualmente
+            el paso del tiempo.
+            -->
+
+        <div class="relleno" id="relleno"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

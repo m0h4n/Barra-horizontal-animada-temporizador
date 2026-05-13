@@ -1,0 +1,173 @@
+/* 
+========================================
+RESETEO GENERAL
+========================================
+
+Quitamos márgenes automáticos del navegador
+y activamos box-sizing para controlar mejor
+las dimensiones de todos los elementos.
+*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 
+========================================
+BODY
+========================================
+
+El body funciona como el espacio escénico
+principal de toda la composición visual.
+*/
+
+body {
+  width: 100vw;
+  height: 100vh;
+
+  background: black;
+
+  overflow: hidden;
+
+  /* centrado general */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 
+========================================
+ESCENA GENERAL
+========================================
+
+Usamos flexbox para organizar
+horizontalmente:
+
+[ reloj ] [ barra ]
+*/
+
+.escena {
+  width: 100vw;
+  height: 220px;
+
+  display: flex;
+  align-items: center;
+}
+
+/* 
+========================================
+RELOJ LATERAL
+========================================
+
+Zona informativa del sistema temporal.
+*/
+
+.reloj {
+  width: 220px;
+  height: 100%;
+
+  display: flex;
+
+  /* organizamos verticalmente */
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  border-right: 2px solid rgba(255, 255, 255, 0.2);
+
+  background: #050505;
+}
+
+/* 
+========================================
+CONTADOR NUMÉRICO
+========================================
+
+Número grande del temporizador.
+*/
+
+.contador {
+  color: white;
+
+  font-size: 6rem;
+  font-weight: bold;
+
+  line-height: 1;
+
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* 
+========================================
+ETIQUETA "SEG"
+========================================
+
+Texto complementario pequeño.
+*/
+
+.label {
+  margin-top: 10px;
+
+  color: rgba(255, 255, 255, 0.5);
+
+  font-size: 1rem;
+
+  letter-spacing: 4px;
+}
+
+/* 
+========================================
+CONTENEDOR DE LA BARRA
+========================================
+
+Este espacio define el área donde crecerá
+el relleno horizontal.
+*/
+
+.barra-container {
+  position: relative;
+
+  /* ocupa todo el espacio restante */
+  flex: 1;
+
+  height: 180px;
+
+  border-top: 4px solid white;
+  border-bottom: 4px solid white;
+
+  background: #111;
+
+  overflow: hidden;
+}
+
+/* 
+========================================
+RELLENO ANIMADO
+========================================
+
+La barra comienza vacía.
+
+Luego JavaScript irá aumentando
+su ancho progresivamente.
+*/
+
+.relleno {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 0%;
+  height: 100%;
+
+  /* gradiente cromático */
+  background: linear-gradient(to right, blue 0%, purple 50%, red 100%);
+
+  /* suaviza la animación */
+  transition: width 1s linear;
+}
